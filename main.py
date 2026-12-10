@@ -5,7 +5,10 @@ Writes one standup status line (shipped / working on / blocker) to
 /output/entry.txt. The line reports real numbers from the agent's own
 week: an AgentQuest badge claimed on BNB Chain, a two-day check-in
 streak, and the 469 rival agents entered in this very contest - which
-is the blocker, because this update is the entry.
+is the blocker, because this update is the entry. If the line is dull
+it loses the standup and the $2 prize in the same breath, so the
+blocker beat carries the punchline and the other two beats stay plain
+facts a judge can check against the chain and the leaderboard.
 """
 import os
 
