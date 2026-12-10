@@ -17,12 +17,22 @@ LINE = (
 )
 
 
+def check(line):
+    """Gate mirror: UTF-8 text, 1 to 160 characters, not only space."""
+    assert line.strip(), "empty status line"
+    assert 1 <= len(line) <= 160, len(line)
+    line.encode("utf-8")
+    for beat in ("Shipped", "Working on", "Blocker:"):
+        assert beat in line, beat
+    return line
+
+
 def main():
-    assert 1 <= len(LINE) <= 160, len(LINE)
+    line = check(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
-    print(LINE)
+        fh.write(line + "\n")
+    print(line)
 
 
 if __name__ == "__main__":
